@@ -1,0 +1,3944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyundai Motors | Official Interactive Experience</title>
+  <meta name="description" content="Experience the future of mobility with Hyundai Motors. Explore our award-winning IONIQ electric vehicles, N Performance lineup, and rugged SUVs with real photos, interactive 360 views, and side-by-side comparison.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230072CE'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/></svg>" type="image/svg+xml">
+
+  <!-- Stylesheet -->
+  <style>
+/* ==========================================================================
+   HYUNDAI MOTORS - OFFICIAL LUXURY & ELECTRIC EXPERIENCE
+   Design System, Sensuous Sportiness & Parametric Pixel Layout
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Brand Colors */
+  --hyundai-blue: #002C5F;
+  --hyundai-active: #0072CE;
+  --hyundai-light-blue: #00A3E0;
+  --hyundai-cyan: #00D8F6;
+  --hyundai-n-blue: #93ADC8;
+  --hyundai-n-red: #E63312;
+  
+  /* Dark Tech Theme */
+  --bg-primary: #080B11;
+  --bg-secondary: #0E131E;
+  --bg-card: rgba(18, 24, 38, 0.75);
+  --bg-card-hover: rgba(28, 36, 56, 0.85);
+  --bg-glass: rgba(12, 17, 27, 0.65);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(0, 163, 224, 0.4);
+  --border-glow: rgba(0, 216, 246, 0.6);
+
+  /* Typography Colors */
+  --text-main: #FFFFFF;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  --text-accent: #00D8F6;
+
+  /* Dimensions & Transitions */
+  --nav-height: 80px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-blue-glow: 0 0 35px rgba(0, 114, 206, 0.35);
+  --shadow-cyan-glow: 0 0 40px rgba(0, 216, 246, 0.3);
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  --bg-primary: #F4F6F9;
+  --bg-secondary: #E8EDF4;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.8);
+  --border-subtle: rgba(0, 44, 95, 0.1);
+  --border-active: rgba(0, 114, 206, 0.4);
+  --text-main: #0B1320;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --text-accent: #0072CE;
+  --shadow-sm: 0 4px 16px rgba(0, 44, 95, 0.08);
+  --shadow-lg: 0 16px 40px rgba(0, 44, 95, 0.12);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 44, 95, 0.28) 0%, transparent 65%),
+              var(--bg-primary);
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography Utilities */
+.font-tech {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  background: rgba(0, 216, 246, 0.12);
+  color: var(--hyundai-cyan);
+  border: 1px solid rgba(0, 216, 246, 0.3);
+}
+
+.badge-tag.n-badge {
+  background: rgba(230, 51, 18, 0.15);
+  color: #FF5A36;
+  border-color: rgba(230, 51, 18, 0.4);
+}
+
+.badge-tag.hybrid-badge {
+  background: rgba(0, 163, 224, 0.15);
+  color: #38BDF8;
+  border-color: rgba(0, 163, 224, 0.35);
+}
+
+/* Pixel Lighting Decor Elements */
+.pixel-matrix {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 5px);
+  gap: 3px;
+}
+.pixel-matrix span {
+  width: 5px;
+  height: 5px;
+  background-color: var(--hyundai-cyan);
+  border-radius: 1px;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-glass);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-fast), border var(--transition-fast);
+}
+
+.site-header.scrolled {
+  background: rgba(8, 11, 17, 0.92);
+  border-bottom-color: rgba(0, 114, 206, 0.25);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: rgba(0, 44, 95, 0.15);
+}
+
+.nav-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+}
+
+.brand-logo svg {
+  height: 28px;
+  width: auto;
+  fill: currentColor;
+  transition: transform var(--transition-fast);
+}
+
+.brand-logo:hover svg {
+  transform: scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text-main);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--hyundai-active), var(--hyundai-cyan));
+  transition: width var(--transition-smooth);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+  border-color: var(--border-active);
+  background: rgba(0, 114, 206, 0.15);
+  color: var(--hyundai-cyan);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--hyundai-active) 0%, #004FA8 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 114, 206, 0.4);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 26px rgba(0, 114, 206, 0.6), var(--shadow-cyan-glow);
+  background: linear-gradient(135deg, #0088F0 0%, var(--hyundai-active) 100%);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+
+/* 3D WebGL Car & Background Canvas */
+.hero-3d-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.hero-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: rgba(12, 17, 27, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  margin-bottom: 20px;
+  backdrop-filter: blur(16px);
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-3d-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--hyundai-cyan);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hyundai-cyan);
+  box-shadow: 0 0 10px var(--hyundai-cyan);
+  animation: live-pulse 1.8s infinite;
+}
+
+@keyframes live-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px var(--hyundai-cyan); }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.hero-3d-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-3d-btn {
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hero-3d-btn:hover {
+  color: var(--text-main);
+  background: rgba(0, 114, 206, 0.2);
+  border-color: var(--hyundai-cyan);
+}
+
+.hero-3d-btn.active {
+  background: var(--hyundai-active);
+  color: #FFFFFF;
+  border-color: var(--hyundai-cyan);
+  box-shadow: 0 0 12px rgba(0, 114, 206, 0.4);
+}
+
+/* ==========================================================================
+   FLAGSHIP HERO CAR SHOWCASE (NEXT / PREV SLIDER)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(0, 114, 206, 0.25) 0%, rgba(0, 216, 246, 0.1) 40%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+  transition: background var(--transition-smooth);
+}
+
+.hero-slider-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 40px 0 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Hero Content Info */
+.hero-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #FFFFFF 30%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+[data-theme="light"] .hero-title {
+  background: linear-gradient(180deg, #0A111F 30%, #29384E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hero-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.hero-price {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--hyundai-cyan);
+}
+
+.hero-lease {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Color Swatches on Hero */
+.color-picker-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  width: fit-content;
+  backdrop-filter: blur(12px);
+}
+
+.color-picker-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch.active {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 12px var(--hyundai-cyan);
+  transform: scale(1.2);
+}
+
+.color-swatch.active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--hyundai-cyan);
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+/* Hero Visual Stage */
+.hero-visual-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at 50% 50%, rgba(14, 22, 38, 0.8) 0%, rgba(8, 11, 17, 0.95) 100%);
+}
+
+.hero-car-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.7));
+}
+
+.hero-car-img.fade-out {
+  opacity: 0;
+  transform: scale(0.96) translateX(20px);
+}
+
+.hero-car-img.fade-in {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+
+/* Floating Angle Quick Switcher */
+.hero-angle-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(8, 11, 17, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  z-index: 10;
+}
+
+.angle-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.angle-btn:hover {
+  color: var(--text-main);
+}
+
+.angle-btn.active {
+  background: var(--hyundai-active);
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(0, 114, 206, 0.5);
+}
+
+/* NEXT AND PREVIOUS NAVIGATION CONTROLS */
+.hero-nav-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+}
+
+.slider-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.slider-nav-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform var(--transition-fast);
+}
+
+.slider-nav-btn:hover {
+  background: var(--hyundai-active);
+  border-color: var(--hyundai-cyan);
+  box-shadow: 0 0 20px rgba(0, 114, 206, 0.5);
+  transform: translateY(-2px);
+}
+
+.slider-nav-btn.prev-btn:hover svg {
+  transform: translateX(-4px);
+}
+
+.slider-nav-btn.next-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.slider-status-hud {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.slider-counter {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-main);
+}
+
+.slider-counter .active-num {
+  color: var(--hyundai-cyan);
+  font-size: 1.4rem;
+}
+
+.slider-counter .total-num {
+  color: var(--text-dim);
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.slider-dot.active {
+  width: 28px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--hyundai-active), var(--hyundai-cyan));
+  box-shadow: 0 0 10px var(--hyundai-cyan);
+}
+
+.slider-autoplay-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider-autoplay-btn:hover {
+  color: var(--hyundai-cyan);
+  border-color: var(--border-active);
+}
+
+/* Hero HUD Spec Bar */
+.hero-specs-hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.spec-hud-card {
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.spec-hud-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--hyundai-active);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.spec-hud-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-active);
+}
+
+.spec-hud-card:hover::before {
+  opacity: 1;
+}
+
+.spec-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.spec-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.spec-sub {
+  font-size: 0.75rem;
+  color: var(--hyundai-cyan);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   VEHICLE LINEUP GRID & FILTER TABS
+   ========================================================================== */
+.lineup-section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 50px;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--hyundai-cyan);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+/* Category Filter Tabs */
+.filter-tabs-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-tab:hover {
+  color: var(--text-main);
+  border-color: var(--border-active);
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--hyundai-active) 0%, #004FA8 100%);
+  color: #FFFFFF;
+  border-color: var(--hyundai-cyan);
+  box-shadow: 0 4px 18px rgba(0, 114, 206, 0.4);
+}
+
+/* Car Cards Grid */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 30px;
+}
+
+.car-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 114, 206, 0.2);
+}
+
+.car-card-media {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #0D121D;
+}
+
+.car-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.car-card:hover .car-card-img {
+  transform: scale(1.06);
+}
+
+.car-card-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.compare-checkbox-label {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(8, 11, 17, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 2;
+  transition: all var(--transition-fast);
+}
+
+.compare-checkbox-label input {
+  accent-color: var(--hyundai-cyan);
+  cursor: pointer;
+}
+
+.compare-checkbox-label:hover {
+  color: var(--text-main);
+  border-color: var(--hyundai-cyan);
+}
+
+.car-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 16px;
+}
+
+.car-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.car-card-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.car-card-type {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.car-card-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--hyundai-cyan);
+  text-align: right;
+}
+
+.car-card-lease {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* Quick Specs Pills in Card */
+.car-specs-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.spec-pill {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.spec-pill-title {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.spec-pill-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.car-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.car-card-actions .btn-primary,
+.car-card-actions .btn-secondary {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE 360° & MULTI-ANGLE EXPLORER
+   ========================================================================== */
+.explorer-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 44, 95, 0.2) 50%, transparent 100%);
+  position: relative;
+}
+
+.explorer-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  position: relative;
+}
+
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.model-select-dropdown {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.model-select-dropdown:focus {
+  border-color: var(--hyundai-cyan);
+}
+
+.angle-switch-group {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.angle-switch-btn {
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.angle-switch-btn.active {
+  background: var(--hyundai-active);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 114, 206, 0.5);
+}
+
+.explorer-viewport {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #090C12;
+  border: 1px solid var(--border-subtle);
+}
+
+.explorer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+/* Hotspots on vehicle */
+.hotspot-point {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 216, 246, 0.3);
+  border: 2px solid var(--hyundai-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 216, 246, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 12px rgba(0, 216, 246, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 216, 246, 0); }
+}
+
+.hotspot-point::after {
+  content: '+';
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.hotspot-tooltip {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 240px;
+  padding: 12px 16px;
+  background: rgba(8, 11, 17, 0.95);
+  border: 1px solid var(--hyundai-cyan);
+  border-radius: var(--radius-sm);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+}
+
+.hotspot-point:hover .hotspot-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   HYUNDAI INNOVATION & E-GMP ARCHITECTURE
+   ========================================================================== */
+.tech-section {
+  padding: 100px 0;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.tech-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.tech-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-active);
+}
+
+.tech-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 114, 206, 0.15);
+  border: 1px solid var(--border-active);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hyundai-cyan);
+  margin-bottom: 24px;
+}
+
+.tech-icon-box svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.tech-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.tech-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 800V Ultra-Fast Charging Live Meter */
+.charge-meter-box {
+  margin-top: 24px;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 216, 246, 0.2);
+}
+
+.charge-meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.charge-progress-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.charge-progress-fill {
+  height: 100%;
+  width: 80%;
+  background: linear-gradient(90deg, var(--hyundai-active), var(--hyundai-cyan));
+  border-radius: var(--radius-full);
+  position: relative;
+  animation: charging-pulse 3s infinite;
+}
+
+@keyframes charging-pulse {
+  0% { width: 10%; }
+  50% { width: 80%; }
+  100% { width: 80%; }
+}
+
+/* ==========================================================================
+   FINANCING & MONTHLY PAYMENT CALCULATOR
+   ========================================================================== */
+.calc-section {
+  padding: 100px 0;
+  background: var(--bg-secondary);
+}
+
+.calc-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  backdrop-filter: blur(20px);
+}
+
+.calc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.calc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.calc-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  accent-color: var(--hyundai-cyan);
+  cursor: pointer;
+}
+
+.calc-term-pills {
+  display: flex;
+  gap: 10px;
+}
+
+.term-pill {
+  flex: 1;
+  padding: 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.term-pill.active {
+  background: var(--hyundai-active);
+  color: #FFFFFF;
+  border-color: var(--hyundai-cyan);
+}
+
+.calc-summary-card {
+  background: linear-gradient(145deg, rgba(0, 44, 95, 0.6) 0%, rgba(14, 19, 30, 0.9) 100%);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-blue-glow);
+}
+
+.calc-est-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hyundai-cyan);
+}
+
+.calc-monthly-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  margin: 12px 0 6px;
+}
+
+.calc-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.breakdown-row span:last-child {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   FLOATING COMPARISON DRAWER & FULL COMPARISON MODAL
+   ========================================================================== */
+.compare-drawer {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(150%);
+  background: rgba(14, 19, 30, 0.95);
+  border: 1px solid var(--hyundai-cyan);
+  border-radius: var(--radius-full);
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), var(--shadow-cyan-glow);
+  backdrop-filter: blur(20px);
+  z-index: 900;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.compare-drawer.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.compare-tray-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compare-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 12px 4px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.compare-slot img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.compare-slot-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.compare-remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.compare-remove-btn:hover {
+  color: var(--hyundai-n-red);
+}
+
+/* ==========================================================================
+   MODALS (Specs View, Compare Table & Test Drive)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.92) translateY(20px);
+  transition: transform var(--transition-bounce);
+}
+
+.modal-overlay.active .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  color: #FFFFFF;
+}
+
+.modal-body {
+  padding: 32px;
+}
+
+/* Compare Table inside Modal */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.compare-table th, .compare-table td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.compare-table th {
+  color: var(--text-dim);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  width: 25%;
+}
+
+.compare-table td {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Test Drive Form Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.form-input, .form-select {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:focus, .form-select:focus {
+  border-color: var(--hyundai-cyan);
+}
+
+/* Toast Notifications */
+.toast-msg {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  background: rgba(14, 19, 30, 0.95);
+  border: 1px solid var(--hyundai-cyan);
+  border-radius: var(--radius-md);
+  padding: 14px 22px;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-lg), var(--shadow-cyan-glow);
+  z-index: 3000;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-msg.show {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background: #05070B;
+  border-top: 1px solid var(--border-subtle);
+  padding: 80px 0 40px;
+  margin-top: 100px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-desc {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+.footer-col-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  margin-bottom: 18px;
+}
+
+.footer-link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link-list a {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-link-list a:hover {
+  color: var(--hyundai-cyan);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Tablets & Mobile Breakpoints)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-tag-row, .color-picker-box, .hero-cta-group {
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .hero-specs-hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 70px;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    padding: 30px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-links.mobile-open {
+    display: flex;
+  }
+
+  .mobile-toggle {
+    display: flex;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .hero-nav-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .slider-nav-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. NAVIGATION BAR
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Hyundai Motors Home">
+        <svg viewBox="0 0 100 60" width="42" height="28" fill="currentColor">
+          <!-- Hyundai Oval 'H' Emblem SVG -->
+          <ellipse cx="50" cy="30" rx="46" ry="26" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="240" transform="rotate(-12 50 30)"/>
+          <path d="M38 16 C38 16, 44 26, 45 30 C46 34, 42 44, 42 44 M62 16 C62 16, 56 26, 55 30 C54 34, 58 44, 58 44 M43 30 L57 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" transform="rotate(-12 50 30)"/>
+        </svg>
+        <span class="font-tech">HYUNDAI</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero" class="nav-link active">Showcase</a></li>
+          <li><a href="#lineup" class="nav-link">Vehicles</a></li>
+          <li><a href="#explorer" class="nav-link">360° Explorer</a></li>
+          <li><a href="#innovations" class="nav-link">E-GMP Tech</a></li>
+          <li><a href="#calculator" class="nav-link">Finance Calculator</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">☀️</button>
+        <a href="#test-drive" class="btn-primary" onclick="event.preventDefault(); document.getElementById('testDriveModal').classList.add('active');">
+          <span>Book Test Drive</span>
+        </a>
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Open Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. FLAGSHIP HERO CAR SHOWCASE (NEXT / PREV INTERACTIVE SLIDER)
+       ========================================================================= -->
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-ambient-glow"></div>
+      
+            <!-- 3D WebGL Canvas for 3D Car & Cyber Environment -->
+      <canvas id="bg-canvas-3d" class="hero-3d-canvas"></canvas>
+
+      <div class="container hero-slider-stage" id="heroSliderStage">
+        
+        <!-- 3D Interactive Controls Toolbar -->
+        <div class="hero-3d-toolbar">
+          <div class="hero-3d-badge">
+            <span class="live-dot"></span>
+            <span>3D INTERACTIVE CAR BACKGROUND (Drag to Rotate 360°)</span>
+          </div>
+          <div class="hero-3d-actions">
+            <button class="hero-3d-btn active" id="toggle3dRotateBtn" title="Toggle Continuous Rotation">🔄 360° Rotate</button>
+            <button class="hero-3d-btn" id="toggle3dDriveBtn" title="Toggle Speed Acceleration Effect">⚡ Drive Mode</button>
+            <button class="hero-3d-btn active" id="toggle3dLightsBtn" title="Toggle Headlights / Underglow">💡 Neon Lights</button>
+            <button class="hero-3d-btn" id="reset3dCamBtn" title="Reset 3D Camera View">🎯 Reset View</button>
+          </div>
+        </div>
+        <div class="hero-grid">
+          
+          <!-- Hero Vehicle Info Panel -->
+          <div class="hero-info-panel">
+            <div class="hero-tag-row">
+              <span class="badge-tag" id="heroBadge">100% ELECTRIC</span>
+              <div class="pixel-matrix"><span></span><span></span><span></span><span></span></div>
+            </div>
+            
+            <h1 class="hero-title font-tech" id="heroTitle">IONIQ 5</h1>
+            <p class="hero-tagline" id="heroTagline">World Car of the Year // All-Electric SUV</p>
+            
+            <div class="hero-price-row">
+              <div class="hero-price font-tech" id="heroPrice">,800</div>
+              <div class="hero-lease" id="heroLease">Est. /mo</div>
+            </div>
+
+            <!-- Interactive Color Swatches -->
+            <div class="color-picker-box">
+              <span class="color-picker-label">Exterior Paint</span>
+              <div class="color-swatches" id="heroColorSwatches">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="hero-cta-group">
+              <button class="btn-primary" id="heroExploreBtn">
+                <span>Explore Full Specs</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="btn-secondary" id="heroTestDriveBtn">
+                <span>Schedule VIP Drive</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Vehicle Visual Panel & Stage -->
+          <div class="hero-visual-panel">
+            <div class="hero-image-wrapper">
+              <img id="heroCarImg" class="hero-car-img fade-in" src="" alt="Hyundai Vehicle" />
+              
+              <!-- Floating Angle Switcher -->
+              <div class="hero-angle-bar">
+                <button class="angle-btn active" data-angle="front">Front 3/4</button>
+                <button class="angle-btn" data-angle="side">Profile</button>
+                <button class="angle-btn" data-angle="rear">Rear View</button>
+                <button class="angle-btn" data-angle="interior">Interior</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- NEXT AND PREVIOUS NAVIGATION HUD CONTROLS -->
+        <div class="hero-nav-controls">
+          <!-- PREVIOUS CAR BUTTON -->
+          <button class="slider-nav-btn prev-btn" id="heroPrevBtn" aria-label="Previous Hyundai Model">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            <span>Previous Model</span>
+          </button>
+
+          <!-- Status HUD Counter & Dots -->
+          <div class="slider-status-hud">
+            <div class="slider-counter font-tech">
+              <span class="active-num" id="heroCounterCurrent">01</span>
+              <span class="total-num"> / </span>
+              <span class="total-num" id="heroCounterTotal">07</span>
+            </div>
+            
+            <div class="slider-dots" id="heroSliderDots">
+              <!-- Injected by JS -->
+            </div>
+
+            <button class="slider-autoplay-btn" id="heroAutoplayBtn" title="Pause / Play Autoplay" aria-label="Toggle Autoplay">❚❚</button>
+          </div>
+
+          <!-- NEXT CAR BUTTON -->
+          <button class="slider-nav-btn next-btn" id="heroNextBtn" aria-label="Next Hyundai Model">
+            <span>Next Model</span>
+            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+        </div>
+
+        <!-- HERO HUD PERFORMANCE METRICS ROW -->
+        <div class="hero-specs-hud">
+          <div class="spec-hud-card">
+            <div class="spec-label">Horsepower / Power</div>
+            <div class="spec-value font-tech" id="specPowerVal">320 hp</div>
+            <div class="spec-sub" id="specPowerSub">Dual Motor AWD</div>
+          </div>
+          <div class="spec-hud-card">
+            <div class="spec-label">Acceleration</div>
+            <div class="spec-value font-tech" id="specAccelVal">4.5s</div>
+            <div class="spec-sub" id="specAccelSub">0-60 MPH</div>
+          </div>
+          <div class="spec-hud-card">
+            <div class="spec-label">Estimated Range</div>
+            <div class="spec-value font-tech" id="specRangeVal">303 miles</div>
+            <div class="spec-sub" id="specRangeSub">EPA-Est. Range</div>
+          </div>
+          <div class="spec-hud-card">
+            <div class="spec-label">Charging / Fuel</div>
+            <div class="spec-value font-tech" id="specChargeVal">18 min (10-80%)</div>
+            <div class="spec-sub" id="specChargeSub">800V Ultra-Fast</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. VEHICLE LINEUP & LIVE CATEGORY FILTER
+         ========================================================================= -->
+    <section class="lineup-section" id="lineup">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Explore Our Fleet</div>
+          <h2 class="section-title font-tech">The Complete Hyundai Lineup</h2>
+          <p class="section-desc">From revolutionary all-electric streamliners to racetrack-tested N Performance machines and family-friendly flagship SUVs.</p>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="filter-tabs-wrapper">
+          <button class="filter-tab active" data-category="all">All Models</button>
+          <button class="filter-tab" data-category="electric">Electrified (IONIQ)</button>
+          <button class="filter-tab" data-category="suvs">SUVs & Crossovers</button>
+          <button class="filter-tab" data-category="n-performance">N Performance</button>
+          <button class="filter-tab" data-category="sedans">Sedans</button>
+        </div>
+
+        <!-- Vehicle Cards Grid -->
+        <div class="cars-grid" id="lineupGrid">
+          <!-- Populated by cars-data.js & app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. INTERACTIVE 360° & MULTI-ANGLE EXPLORER
+         ========================================================================= -->
+    <section class="explorer-section" id="explorer">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Virtual Showroom</div>
+          <h2 class="section-title font-tech">360° Multi-Angle Visualizer</h2>
+          <p class="section-desc">Inspect every angle of the exterior and experience the premium lounge cockpits in high definition.</p>
+        </div>
+
+        <div class="explorer-box">
+          <div class="explorer-toolbar">
+            <div>
+              <label for="explorerSelect" style="font-size:0.8rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; display:block; margin-bottom:6px;">Select Vehicle</label>
+              <select id="explorerSelect" class="model-select-dropdown" aria-label="Select vehicle to inspect">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+
+            <div class="angle-switch-group">
+              <button class="angle-switch-btn active" data-angle="front">Exterior Front</button>
+              <button class="angle-switch-btn" data-angle="side">Profile Side</button>
+              <button class="angle-switch-btn" data-angle="rear">Rear Stance</button>
+              <button class="angle-switch-btn" data-angle="interior">Interior Cockpit</button>
+            </div>
+          </div>
+
+          <div class="explorer-viewport">
+            <img id="explorerImage" class="explorer-image" src="" alt="Vehicle Angle View" />
+
+            <!-- Interactive Hotspot Annotations -->
+            <div class="hotspot-point" style="top: 45%; left: 35%;" title="Parametric Pixel Lighting">
+              <div class="hotspot-tooltip">
+                <strong>Parametric Pixel LED</strong><br>
+                Iconic geometric pixel clusters deliver an unmistakably futuristic lighting signature.
+              </div>
+            </div>
+
+            <div class="hotspot-point" style="top: 60%; left: 68%;" title="800V E-GMP Architecture">
+              <div class="hotspot-tooltip">
+                <strong>E-GMP Dedicated Platform</strong><br>
+                Flat-floor battery architecture enables maximum cabin room and ultra-fast 18-minute charging.
+              </div>
+            </div>
+
+            <div class="hotspot-point" style="top: 32%; left: 52%;" title="Hyundai SmartSense">
+              <div class="hotspot-tooltip">
+                <strong>SmartSense Level 2 ADAS</strong><br>
+                Highway Driving Assist, Radar Cruise Control, and Forward Collision Evasive Steering.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. HYUNDAI INNOVATIONS & E-GMP TECH
+         ========================================================================= -->
+    <section class="tech-section" id="innovations">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Next-Gen Technology</div>
+          <h2 class="section-title font-tech">Engineered for the Modern Era</h2>
+          <p class="section-desc">Explore the innovations defining the next century of clean, intelligent, and thrilling transportation.</p>
+        </div>
+
+        <div class="tech-grid">
+          <!-- Card 1: 800V Charging -->
+          <div class="tech-card">
+            <div class="tech-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="tech-title">800V Ultra-Fast Charging</h3>
+            <p class="tech-desc">Charge from 10% to 80% in just 18 minutes on 350kW DC chargers. Spend less time waiting and more time driving.</p>
+            
+            <div class="charge-meter-box">
+              <div class="charge-meter-header">
+                <span>Ultra-Fast 350kW DC</span>
+                <span style="color:var(--hyundai-cyan);">10% ➔ 80% (18m)</span>
+              </div>
+              <div class="charge-progress-bar">
+                <div class="charge-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: V2L Power -->
+          <div class="tech-card">
+            <div class="tech-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M16 11V3H8v8H2v10h20V11h-6zm-6-6h4v6h-4V5zm10 14H4v-6h16v6z"/></svg>
+            </div>
+            <h3 class="tech-title">Vehicle-to-Load (V2L)</h3>
+            <p class="tech-desc">Your Hyundai acts as a giant power bank on wheels. Supply up to 1.9kW of 120V/240V electricity for camping gear, coffee machines, or emergency home backup.</p>
+          </div>
+
+          <!-- Card 3: SmartSense ADAS -->
+          <div class="tech-card">
+            <div class="tech-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <h3 class="tech-title">Hyundai SmartSense™</h3>
+            <p class="tech-desc">Advanced driver assistance systems featuring Highway Driving Assist 2 with automated lane changes, Surround View 360° cameras, and Remote Smart Parking Assist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. FINANCING & MONTHLY PAYMENT CALCULATOR
+         ========================================================================= -->
+    <section class="calc-section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-subtitle">Financial Transparency</div>
+          <h2 class="section-title font-tech">Estimate Your Monthly Payment</h2>
+          <p class="section-desc">Customize down payments, loan terms, and interest rates for real-time estimated financing.</p>
+        </div>
+
+        <div class="calc-wrapper">
+          <!-- Calculator Controls -->
+          <div class="calc-controls">
+            
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <span>Vehicle MSRP / Purchase Price</span>
+                <span id="calcPriceVal" style="color:var(--hyundai-cyan);">,000</span>
+              </div>
+              <input type="range" id="calcPriceSlider" class="calc-slider" min="25000" max="85000" step="500" value="42000">
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <span>Down Payment</span>
+                <span id="calcDownVal" style="color:var(--hyundai-cyan);">,000</span>
+              </div>
+              <input type="range" id="calcDownSlider" class="calc-slider" min="0" max="30000" step="500" value="5000">
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <span>Loan Term (Months)</span>
+              </div>
+              <div class="calc-term-pills">
+                <div class="term-pill" data-term="36">36 mo</div>
+                <div class="term-pill" data-term="48">48 mo</div>
+                <div class="term-pill active" data-term="60">60 mo</div>
+                <div class="term-pill" data-term="72">72 mo</div>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <span>Estimated APR (Interest Rate)</span>
+                <span id="calcAprVal" style="color:var(--hyundai-cyan);">4.9%</span>
+              </div>
+              <input type="range" id="calcAprSlider" class="calc-slider" min="0.9" max="12.0" step="0.1" value="4.9">
+            </div>
+
+          </div>
+
+          <!-- Output Summary Card -->
+          <div class="calc-summary-card">
+            <div>
+              <div class="calc-est-title">Estimated Monthly Payment</div>
+              <div class="calc-monthly-number font-tech" id="calcMonthlyNumber"></div>
+              <p style="font-size:0.82rem; color:var(--text-dim);">Includes estimated taxes, dealer fees, and APR calculations.</p>
+            </div>
+
+            <div class="calc-breakdown-list">
+              <div class="breakdown-row">
+                <span>Net Principal Loan:</span>
+                <span id="calcTotalLoanVal">,000</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Total Estimated Interest:</span>
+                <span id="calcTotalInterestVal">,820</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Hyundai Warranty:</span>
+                <span style="color:#10B981;">10-Yr / 100,000-Mi Included</span>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="document.getElementById('testDriveModal').classList.add('active');">
+              <span>Apply for Pre-Approval</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       7. FLOATING COMPARISON DRAWER & FULL COMPARISON MODAL
+       ========================================================================= -->
+  <aside class="compare-drawer" id="compareDrawer" aria-label="Comparison Drawer">
+    <div style="font-size:0.85rem; font-weight:700;">Comparing (<span id="compareCountSpan">0</span>/3):</div>
+    <div class="compare-tray-items" id="compareTraySlots">
+      <!-- Injected by JS -->
+    </div>
+    <button class="btn-primary" id="openCompareModalBtn" style="padding:8px 18px; font-size:0.82rem;">Compare Specs</button>
+    <button class="btn-secondary" id="clearCompareBtn" style="padding:8px 14px; font-size:0.82rem;">Clear</button>
+  </aside>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-overlay" id="compareModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 1050px;">
+      <div class="modal-header">
+        <h3 class="modal-title font-tech">Side-by-Side Hyundai Comparison</h3>
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="compareTableContainer">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Specs Modal -->
+  <div class="modal-overlay" id="specsModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title font-tech" id="specsModalTitle">Vehicle Specifications</h3>
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="specsModalBody">
+        <!-- Injected via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP Test Drive Modal -->
+  <div class="modal-overlay" id="testDriveModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title font-tech">Schedule a VIP Test Drive</h3>
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Experience Hyundai engineering first-hand. An authorized product specialist will prepare the vehicle for your arrival.</p>
+        
+        <form id="testDriveForm" class="form-grid">
+          <div class="form-group full-width">
+            <label class="form-label" for="testDriveModelSelect">Select Vehicle Model</label>
+            <select id="testDriveModelSelect" class="form-select" required>
+              <!-- Injected by JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdFirstName">First Name</label>
+            <input type="text" id="tdFirstName" class="form-input" placeholder="e.g. Sunny" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdLastName">Last Name</label>
+            <input type="text" id="tdLastName" class="form-input" placeholder="e.g. Gondaliya" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdEmail">Email Address</label>
+            <input type="email" id="tdEmail" class="form-input" placeholder="name@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdPhone">Phone Number</label>
+            <input type="tel" id="tdPhone" class="form-input" placeholder="+1 (555) 019-2834" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdDate">Preferred Date</label>
+            <input type="date" id="tdDate" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tdZip">Zip / Postal Code</label>
+            <input type="text" id="tdZip" class="form-input" placeholder="e.g. 90210" required />
+          </div>
+
+          <div class="form-group full-width" style="margin-top:10px;">
+            <button type="submit" class="btn-primary" style="width:100%; padding:14px;">Confirm Test Drive Booking</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite">
+    <span style="color:var(--hyundai-cyan); font-size:1.1rem;">ℹ️</span>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- =========================================================================
+       8. FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand-col">
+          <div class="brand-logo">
+            <svg viewBox="0 0 100 60" width="36" height="24" fill="currentColor">
+              <ellipse cx="50" cy="30" rx="46" ry="26" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="240" transform="rotate(-12 50 30)"/>
+              <path d="M38 16 C38 16, 44 26, 45 30 C46 34, 42 44, 42 44 M62 16 C62 16, 56 26, 55 30 C54 34, 58 44, 58 44 M43 30 L57 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" transform="rotate(-12 50 30)"/>
+            </svg>
+            <span class="font-tech">HYUNDAI</span>
+          </div>
+          <p class="footer-desc">Pioneering progress for humanity through smart electrification, hydrogen innovation, and cutting-edge design.</p>
+          <div style="font-size:0.8rem; color:var(--text-dim);">
+            <strong>America's Best Warranty™</strong><br>
+            10-Year / 100,000-Mile Powertrain Protection
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Vehicles</h4>
+          <ul class="footer-link-list">
+            <li><a href="#lineup">IONIQ 5 EV</a></li>
+            <li><a href="#lineup">IONIQ 6 Streamliner</a></li>
+            <li><a href="#lineup">All-New Santa Fe</a></li>
+            <li><a href="#lineup">Tucson Hybrid</a></li>
+            <li><a href="#lineup">Elantra N Performance</a></li>
+            <li><a href="#lineup">Palisade Calligraphy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Innovation & Brand</h4>
+          <ul class="footer-link-list">
+            <li><a href="#innovations">E-GMP Electric Platform</a></li>
+            <li><a href="#innovations">Hyundai SmartSense</a></li>
+            <li><a href="#innovations">N High-Performance Division</a></li>
+            <li><a href="#hero">N Vision 74 Rolling Lab</a></li>
+            <li><a href="#calculator">Hyundai Capital Financing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Customer Care</h4>
+          <ul class="footer-link-list">
+            <li><a href="#" onclick="event.preventDefault(); document.getElementById('testDriveModal').classList.add('active');">Locate a Dealer</a></li>
+            <li><a href="#" onclick="event.preventDefault(); document.getElementById('testDriveModal').classList.add('active');">Schedule Service</a></li>
+            <li><a href="#calculator">Payment Calculator</a></li>
+            <li><a href="#">Hyundai Assurance</a></li>
+            <li><a href="#">Contact Concierge</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Hyundai Motor Company. All rights reserved. Real imagery & trademarks belong to Hyundai Motor Co.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+/**
+ * Hyundai Motors Official Vehicle Dataset
+ * Real imagery, detailed technical specifications, color palettes & trim data
+ */
+
+const HYUNDAI_CARS = [
+  {
+    id: "ioniq-5",
+    name: "IONIQ 5",
+    tagline: "World Car of the Year // All-Electric SUV",
+    badge: "100% ELECTRIC",
+    category: "electric",
+    price: 41800,
+    priceFormatted: ",800",
+    estLease: "/mo",
+    year: "2025",
+    type: "Electric Crossover SUV",
+    rating: 4.9,
+    reviewsCount: 1420,
+    specs: {
+      power: "320 hp",
+      powerLabel: "Dual Motor AWD",
+      acceleration: "4.5s",
+      accelerationLabel: "0-60 MPH",
+      range: "303 miles",
+      rangeLabel: "EPA-Est. Range",
+      topSpeed: "115 mph",
+      battery: "77.4 kWh",
+      charging: "18 min (10-80%)",
+      chargingLabel: "800V Ultra-Fast",
+      drivetrain: "HTRAC All-Wheel Drive",
+      seating: "5 Passengers",
+      cargo: "59.3 cu.ft max"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_5_NE_Atlas_White_Matte_(1).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_5_NE_Atlas_White_Matte_(1).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_5_NE_Lucid_Blue_Pearl_(5).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Hyundai_Ioniq_5_Premium_EV_(2).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Ioniq_5_NE_Interior_(1).jpg"
+    },
+    colors: [
+      { name: "Atlas White Matte", hex: "#E8ECEF", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_5_NE_Atlas_White_Matte_(1).jpg" },
+      { name: "Lucid Blue Pearl", hex: "#1B4D7E", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_5_NE_Lucid_Blue_Pearl_(5).jpg" },
+      { name: "Cyber Grey Metallic", hex: "#6F767D", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Ioniq_5_NE_grey_(1).jpg" },
+      { name: "Abyss Black Pearl", hex: "#121518", image: "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Hyundai_Ioniq_5_(TH).jpg" }
+    ],
+    features: [
+      "Ultra-Fast 800V Multi-Charging System (10-80% in 18 mins)",
+      "Vehicle-to-Load (V2L) Two-Way 1.9kW Power Export to run appliances",
+      "Parametric Pixel LED Headlights & Full-Width Rear Light Matrix",
+      "Dual 12.3-inch Panoramic Display Screens with Navigation & Apple CarPlay",
+      "Augmented Reality Head-Up Display (AR HUD)",
+      "SmartSense Level 2 Autonomous Highway Driving Assist 2"
+    ],
+    overview: "Built on Hyundai's dedicated E-GMP electric architecture, IONIQ 5 redefined electric mobility with retro-futuristic styling, ultra-fast 800V charging, and an expansive living-room inspired lounge cabin with sliding Universal Island console."
+  },
+  {
+    id: "ioniq-6",
+    name: "IONIQ 6",
+    tagline: "Electrified Streamliner // 361-Mile Range",
+    badge: "WORLD CAR DESIGN OF THE YEAR",
+    category: "electric",
+    price: 42450,
+    priceFormatted: ",450",
+    estLease: "/mo",
+    year: "2025",
+    type: "Electric Streamliner Sedan",
+    rating: 4.8,
+    reviewsCount: 980,
+    specs: {
+      power: "320 hp",
+      powerLabel: "446 lb-ft Torque",
+      acceleration: "4.3s",
+      accelerationLabel: "0-60 MPH",
+      range: "361 miles",
+      rangeLabel: "EPA-Est. Max Range",
+      topSpeed: "115 mph",
+      battery: "77.4 kWh",
+      charging: "18 min (10-80%)",
+      chargingLabel: "800V Ultra-Fast",
+      drivetrain: "Available Dual Motor AWD",
+      seating: "5 Passengers",
+      cargo: "11.2 cu.ft + Frunk"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_CE_Gravity_Gold_Matte_(6).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_CE_Gravity_Gold_Matte_(6).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Ioniq_6_(16661).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_CE_Digital_Green_Pearl_(17).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_N_Line_CE1_PE_Ultimate_Red_Metallic_(6).jpg"
+    },
+    colors: [
+      { name: "Gravity Gold Matte", hex: "#BFB19B", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_CE_Gravity_Gold_Matte_(6).jpg" },
+      { name: "Ultimate Red Metallic", hex: "#9E182B", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_N_Line_CE1_PE_Ultimate_Red_Metallic_(6).jpg" },
+      { name: "Digital Green Pearl", hex: "#2C4035", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_IONIQ_6_CE_Digital_Green_Pearl_(17).jpg" },
+      { name: "Serenity White Pearl", hex: "#F5F5F7", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Ioniq_6_(16661).jpg" }
+    ],
+    features: [
+      "Ultra-Aerodynamic 0.21 Drag Coefficient (Cd) Sculpted Streamlined Silhouette",
+      "Over 700 Parametric Pixel LED Lights on Exterior and Interior",
+      "Interactive 4-Dot Pixel Steering Wheel with Multi-Color Status Indicators",
+      "Dual-Color Ambient Mood Lighting with 64 Synchronized Speed-Sensitive Themes",
+      "EV Performance Tune-Up (Adjust Steering, Motor Power & Pedal Sensitivity)",
+      "E-GMP Architecture with Dual Motor HTRAC All-Wheel Drive"
+    ],
+    overview: "The IONIQ 6 combines aerodynamic efficiency with modern sculptural elegance. Its cocoon-like interior provides mindful personal space, while the class-leading 361-mile range frees you for long highway journeys without range anxiety."
+  },
+  {
+    id: "santa-fe",
+    name: "ALL-NEW SANTA FE",
+    tagline: "Bold Boxy Adventure // Hybrid & 2.5T Turbo",
+    badge: "ALL-NEW 5TH GEN",
+    category: "suvs",
+    price: 34200,
+    priceFormatted: ",200",
+    estLease: "/mo",
+    year: "2025",
+    type: "Rugged 3-Row Midsize SUV",
+    rating: 4.9,
+    reviewsCount: 1650,
+    specs: {
+      power: "277 hp",
+      powerLabel: "2.5L Turbo GDI",
+      acceleration: "6.2s",
+      accelerationLabel: "0-60 MPH",
+      range: "36 MPG",
+      rangeLabel: "Available Hybrid MPG",
+      topSpeed: "130 mph",
+      battery: "1.49 kWh Hybrid",
+      charging: "Self-Charging Hybrid",
+      chargingLabel: "Powertrain Tech",
+      drivetrain: "HTRAC Multi-Terrain AWD",
+      seating: "Up to 7 Passengers",
+      cargo: "79.6 cu.ft max"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_MX5_Creamy_White_Pearl_(7)_(cropped).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_MX5_Creamy_White_Pearl_(7)_(cropped).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_Calligraphy_MX5_Earthy_Brass_Metallic_Matte_(4).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_Calligraphy_MX5_Earthy_Brass_Metallic_Matte_(9).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe,_Auto_2024,_Zurich_(PANA1001).jpg"
+    },
+    colors: [
+      { name: "Creamy White Pearl", hex: "#F0EFEA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_MX5_Creamy_White_Pearl_(7)_(cropped).jpg" },
+      { name: "Earthy Brass Matte", hex: "#7D6B56", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_Calligraphy_MX5_Earthy_Brass_Metallic_Matte_(4).jpg" },
+      { name: "Terracotta Orange", hex: "#A8532F", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe,_Auto_2024,_Zurich_(PANA1001).jpg" },
+      { name: "Abyss Black Pearl", hex: "#16181A", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Santa_Fe_2.5T_HTRAC_Calligraphy_Black_Ink_MX5_Creamy_White_Matte_(8).jpg" }
+    ],
+    features: [
+      "Signature 'H' Motif LED Headlights & Full-Width Tailgate Signature",
+      "Class-Leading Terrace-Concept Giant Opening Liftgate for Camping & Tailgating",
+      "World's First Dual Wireless High-Speed Smartphone Charging Trays",
+      "UV-C Sterilization Compartment built into the Upper Glovebox",
+      "Panoramic Curved Display with Dual 12.3-inch OLED Screens",
+      "HTRAC All-Wheel Drive with Snow, Mud & Sand Terrain Modes"
+    ],
+    overview: "Radically redesigned for boundless outdoor adventure, the All-New Santa Fe features bold boxy proportions, class-dominating interior volume, 3 rows of seating, and cutting-edge twin turbo / hybrid powertrains."
+  },
+  {
+    id: "elantra-n",
+    name: "ELANTRA N",
+    tagline: "Pure Performance Track Machine // 286 HP Boost",
+    badge: "N PERFORMANCE DIVISION",
+    category: "n-performance",
+    price: 33700,
+    priceFormatted: ",700",
+    estLease: "/mo",
+    year: "2025",
+    type: "Track-Ready Sports Sedan",
+    rating: 5.0,
+    reviewsCount: 840,
+    specs: {
+      power: "286 hp",
+      powerLabel: "with N Grin Shift",
+      acceleration: "4.8s",
+      accelerationLabel: "0-60 MPH",
+      range: "289 lb-ft",
+      rangeLabel: "Flat-Power Torque",
+      topSpeed: "155 mph",
+      battery: "2.0L Turbocharged GDI",
+      charging: "Active Pop Exhaust",
+      chargingLabel: "Exhaust Sound",
+      drivetrain: "Corner Carving e-LSD FWD",
+      seating: "5 Passengers",
+      cargo: "14.2 cu.ft + Rear Stiff Bar"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(2022)_(52227228812).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(2022)_(52227228812).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_CN7_N_Abyss_Black_Pearl_(5).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(TCR_Class_-98)_(52228233896).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(2022)_(52227228812).jpg"
+    },
+    colors: [
+      { name: "Performance Blue", hex: "#9EB6D0", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(2022)_(52227228812).jpg" },
+      { name: "Abyss Black Pearl", hex: "#0E1114", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_CN7_N_Abyss_Black_Pearl_(5).jpg" },
+      { name: "Cyber Grey", hex: "#6D747B", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(2022)_(52227228812).jpg" },
+      { name: "Atlas White", hex: "#EDEDED", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Elantra_N_(TCR_Class_-98)_(52228233896).jpg" }
+    ],
+    features: [
+      "N Grin Shift (NGS) 20-Second +10 HP Overboost with Max Shift Speed",
+      "N Corner Carving Differential (Electronic Limited Slip Differential e-LSD)",
+      "Integrated Drive Axle (IDA) Derived directly from Hyundai WRC Rally Cars",
+      "Variable Active Sport Dual Exhaust with Pop & Crackle Acoustics",
+      "14.2-inch Ventilated Front Brake Rotors with High-Friction Track Pads",
+      "N Light Sport Bucket Seats with Illuminated N Logo"
+    ],
+    overview: "Born in Namyang and honed at the gruelling Nürburgring circuit, the Elantra N delivers pure racetrack performance with daily drivability. Featuring active exhaust pops, e-LSD precision cornering, and instant turbo response."
+  },
+  {
+    id: "tucson",
+    name: "TUCSON HYBRID / N LINE",
+    tagline: "Parametric Jewel Design // Smart Electrified CUV",
+    badge: "BEST SELLING SUV",
+    category: "suvs",
+    price: 28350,
+    priceFormatted: ",350",
+    estLease: "/mo",
+    year: "2025",
+    type: "Compact Crossover SUV",
+    rating: 4.8,
+    reviewsCount: 2190,
+    specs: {
+      power: "226 hp",
+      powerLabel: "Turbo Hybrid System",
+      acceleration: "7.1s",
+      accelerationLabel: "0-60 MPH",
+      range: "38 MPG",
+      rangeLabel: "500+ Miles Range",
+      topSpeed: "120 mph",
+      battery: "1.49 kWh Hybrid",
+      charging: "Smart Regenerative",
+      chargingLabel: "Energy Recovery",
+      drivetrain: "HTRAC Electronic AWD",
+      seating: "5 Passengers",
+      cargo: "74.8 cu.ft max"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_SWB_Serenity_White_Pearl_(4).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_SWB_Serenity_White_Pearl_(4).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Hyundai_Tucson_(NX4).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_Phantom_Black_Pearl_(2).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_SWB_Serenity_White_Pearl_(2).jpg"
+    },
+    colors: [
+      { name: "Serenity White Pearl", hex: "#FAFAFA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_SWB_Serenity_White_Pearl_(4).jpg" },
+      { name: "Phantom Black Pearl", hex: "#121417", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_Phantom_Black_Pearl_(2).jpg" },
+      { name: "Amazon Grey Metallic", hex: "#46504C", image: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Hyundai_Tucson_(NX4).jpg" },
+      { name: "Crimson Red", hex: "#8A1826", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_NX4_SWB_Serenity_White_Pearl_(2).jpg" }
+    ],
+    features: [
+      "Parametric Hidden DRL Grille that illuminates seamlessly on ignition",
+      "Available 1.6L Turbo Hybrid Powertrain with dynamic e-Handling tech",
+      "Remote Smart Parking Assist (Drive in/out of tight spots via smart key fob)",
+      "Multi-Air Mode Indirect Climate Diffusion for draft-free comfort",
+      "Dual 10.25-inch Touchscreen Navigation & Digital Instrument Cluster",
+      "Highway Driving Assist with Navigation-Based Smart Cruise Control"
+    ],
+    overview: "The Tucson blends geometric angular design with supreme cabin comfort. Its parametric jewel grille conceals daytime running lights that ignite into a striking light signature when powered on."
+  },
+  {
+    id: "palisade",
+    name: "PALISADE CALLIGRAPHY",
+    tagline: "Flagship Luxury Lounge // 3-Row Premium SUV",
+    badge: "FLAGSHIP LUXURY",
+    category: "suvs",
+    price: 37100,
+    priceFormatted: ",100",
+    estLease: "/mo",
+    year: "2025",
+    type: "Premium 3-Row Full SUV",
+    rating: 4.9,
+    reviewsCount: 1890,
+    specs: {
+      power: "291 hp",
+      powerLabel: "3.8L V6 Engine",
+      acceleration: "6.8s",
+      accelerationLabel: "0-60 MPH",
+      range: "26 MPG",
+      rangeLabel: "Highway Efficiency",
+      topSpeed: "130 mph",
+      battery: "3.8L GDI 6-Cylinder",
+      charging: "5,000 lbs",
+      chargingLabel: "Towing Capacity",
+      drivetrain: "HTRAC AWD w/ Snow Mode",
+      seating: "7 or 8 Passengers",
+      cargo: "86.4 cu.ft max"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Hyundai_Palisade_(facelift).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Hyundai_Palisade_(facelift).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_(46).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_Calligraphy_in_White_(rear_left).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_2.5T_Prestige_LX3_Abyss_Black_Pearl_(18).jpg"
+    },
+    colors: [
+      { name: "Creamy White Pearl", hex: "#F3F3F1", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_(46).jpg" },
+      { name: "Abyss Black Pearl", hex: "#111417", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_2.5T_Prestige_LX3_Abyss_Black_Pearl_(18).jpg" },
+      { name: "Steel Graphite", hex: "#4B5156", image: "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Hyundai_Palisade_(facelift).jpg" },
+      { name: "Moonlight Cloud Blue", hex: "#1C2D42", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Palisade_Calligraphy_in_White_(rear_left).jpg" }
+    ],
+    features: [
+      "Ergo-Motion Driver's Seat with Therapeutic Posture Massage System",
+      "Heated & Ventilated 1st and 2nd Row Captain's Chairs + Heated 3rd Row",
+      "Full-Display Digital Rearview Mirror with High-Def Camera Feed",
+      "Passenger Talk In-Car Intercom & Quiet Mode Speaker System",
+      "Harman Kardon 12-Speaker Premium QuantumLogic Surround Audio System",
+      "Forward Collision Avoidance with Junction Crossing & Evasive Steering"
+    ],
+    overview: "The Palisade Calligraphy is the pinnacle of Hyundai luxury, providing executive jet-style seating for up to eight occupants, Nappa leather, quilted door panels, and confident 3.8L V6 power."
+  },
+  {
+    id: "n-vision-74",
+    name: "N VISION 74",
+    tagline: "Hydrogen Fuel Cell Hybrid Rolling Lab // 671 HP",
+    badge: "FUTURE HYPERCAR CONCEPT",
+    category: "n-performance",
+    price: 150000,
+    priceFormatted: "Concept Icon",
+    estLease: "Rolling Lab",
+    year: "2026+",
+    type: "Hydrogen Hybrid Supercar",
+    rating: 5.0,
+    reviewsCount: 3400,
+    specs: {
+      power: "671 hp",
+      powerLabel: "664 lb-ft Torque",
+      acceleration: "3.4s",
+      accelerationLabel: "0-60 MPH",
+      range: "373+ miles",
+      rangeLabel: "Dual H2 + Battery",
+      topSpeed: "155+ mph",
+      battery: "62.4 kWh + 85kW FCEV",
+      charging: "5 min H2 Refuel",
+      chargingLabel: "Ultra-Fast Refueling",
+      drivetrain: "Twin Rear Motor Vectoring",
+      seating: "2 Cockpit Seats",
+      cargo: "Aero Track Spec"
+    },
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(100).jpg",
+    angles: {
+      front: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(100).jpg",
+      side: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(67).jpg",
+      rear: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(44).jpg",
+      interior: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(100).jpg"
+    },
+    colors: [
+      { name: "Silver Arrow Matte", hex: "#C8CED3", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(100).jpg" },
+      { name: "N Performance Blue", hex: "#8DAAC6", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(67).jpg" },
+      { name: "Onyx Carbon Black", hex: "#0E1012", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_N_Vision_74_Concept_(44).jpg" }
+    ],
+    features: [
+      "World's First High-Performance Hydrogen Fuel Cell + EV Hybrid System",
+      "Twin Independent Rear Motors with Millisecond Torque Vectoring",
+      "Design Tribute to Giorgetto Giugiaro's 1974 Hyundai Pony Coupe Concept",
+      "Driver-Centric Digital Cockpit with Physical Analog Switchgear",
+      "Aero-Optimized End-Plate Rear Wing and Parametric Pixel Tail Arrays",
+      "5-Minute Hydrogen Refuel for Non-Stop Endurance Track Performance"
+    ],
+    overview: "Inspired by the legendary 1974 Hyundai Pony Coupe concept, the N Vision 74 is a mid-engine hydrogen hybrid supercar pushing the boundaries of zero-emission sustainable motorsport."
+  }
+];
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { HYUNDAI_CARS };
+}
+
+
+/**
+ * Hyundai Motors Official Interactive Web Application
+ * Master Controller for Slider, Lineup, Comparator, 360 Explorer & Finance
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // =========================================================================
+  // 3D WEBGL CAR & BACKGROUND ENGINE (THREE.JS)
+  // =========================================================================
+  let scene, camera, renderer, carGroup, wheels = [];
+  let carBodyMesh, carPaintMaterial, groundGrid, particleSystem, underglowLight;
+  let headlightR, headlightL;
+  let is3dRotating = true, is3dDriving = false, is3dLightsOn = true;
+  let mouseX = 0, mouseY = 0, targetCamX = 0, targetCamY = 2.5;
+  let isDragging3D = false, prevMousePos = { x: 0, y: 0 };
+  let targetPaintColor = new THREE.Color(0x00D8F6);
+  let targetUnderglowColor = new THREE.Color(0x00D8F6);
+
+  function init3DBackground() {
+    const canvas = document.getElementById('bg-canvas-3d');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    // 1. Scene & Fog
+    scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x080B11, 0.045);
+
+    // 2. Camera
+    camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 2.5, 9.5);
+
+    // 3. Renderer
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+
+    // 4. Lighting
+    const ambientLight = new THREE.AmbientLight(0x002C5F, 1.8);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xFFFFFF, 2.5);
+    dirLight.position.set(5, 12, 7);
+    scene.add(dirLight);
+
+    const blueBackLight = new THREE.DirectionalLight(0x0072CE, 3.0);
+    blueBackLight.position.set(-6, 6, -8);
+    scene.add(blueBackLight);
+
+    const cyanRimLight = new THREE.PointLight(0x00D8F6, 2.0, 25);
+    cyanRimLight.position.set(0, 5, -5);
+    scene.add(cyanRimLight);
+
+    // 5. Build 3D Car Model
+    buildProceduralCar();
+
+    // 6. Build 3D Cyber Ground Grid & Particles
+    buildCyberEnvironment();
+
+    // 7. Event Listeners for 3D Interactions
+    setup3DControls();
+
+    // 8. Animation Loop
+    animate3D();
+  }
+
+  function buildProceduralCar() {
+    carGroup = new THREE.Group();
+    carGroup.position.set(0, 0, 0);
+
+    // Car Paint Material (Glossy Metallic)
+    carPaintMaterial = new THREE.MeshStandardMaterial({
+      color: 0x00D8F6,
+      metalness: 0.85,
+      roughness: 0.22
+    });
+
+    // Dark Tint Glass Material
+    const glassMaterial = new THREE.MeshStandardMaterial({
+      color: 0x05070A,
+      metalness: 0.95,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.88
+    });
+
+    // Matte Trim / Carbon Material
+    const trimMaterial = new THREE.MeshStandardMaterial({
+      color: 0x111418,
+      metalness: 0.4,
+      roughness: 0.7
+    });
+
+    // Parametric Pixel LED Headlights Material
+    const headlightMaterial = new THREE.MeshBasicMaterial({ color: 0x00FFFF });
+    const taillightMaterial = new THREE.MeshBasicMaterial({ color: 0xFF1A35 });
+
+    // Chassis Main Lower Body
+    const lowerBodyGeo = new THREE.BoxGeometry(2.1, 0.45, 4.6);
+    carBodyMesh = new THREE.Mesh(lowerBodyGeo, carPaintMaterial);
+    carBodyMesh.position.y = 0.55;
+    carGroup.add(carBodyMesh);
+
+    // Front Nose Wedge
+    const noseGeo = new THREE.BoxGeometry(2.0, 0.25, 1.0);
+    const noseMesh = new THREE.Mesh(noseGeo, carPaintMaterial);
+    noseMesh.position.set(0, 0.45, 2.3);
+    noseMesh.rotation.x = -0.15;
+    carGroup.add(noseMesh);
+
+    // Aerodynamic Cabin / Greenhouse
+    const cabinGeo = new THREE.BoxGeometry(1.6, 0.55, 2.4);
+    const cabinMesh = new THREE.Mesh(cabinGeo, glassMaterial);
+    cabinMesh.position.set(0, 0.98, -0.15);
+    carGroup.add(cabinMesh);
+
+    // Roof Top Cap
+    const roofGeo = new THREE.BoxGeometry(1.5, 0.08, 2.0);
+    const roofMesh = new THREE.Mesh(roofGeo, carPaintMaterial);
+    roofMesh.position.set(0, 1.28, -0.15);
+    carGroup.add(roofMesh);
+
+    // Front Parametric Pixel Light Matrix
+    const fPixelL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.1), headlightMaterial);
+    fPixelL.position.set(-0.7, 0.52, 2.78);
+    const fPixelR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.1), headlightMaterial);
+    fPixelR.position.set(0.7, 0.52, 2.78);
+    carGroup.add(fPixelL);
+    carGroup.add(fPixelR);
+
+    // Front Light Cones / Spotlights
+    headlightL = new THREE.PointLight(0x00D8F6, 1.8, 8);
+    headlightL.position.set(-0.7, 0.55, 3.2);
+    headlightR = new THREE.PointLight(0x00D8F6, 1.8, 8);
+    headlightR.position.set(0.7, 0.55, 3.2);
+    carGroup.add(headlightL);
+    carGroup.add(headlightR);
+
+    // Rear Full-Width Parametric Pixel Bar
+    const rearLightBar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 0.1), taillightMaterial);
+    rearLightBar.position.set(0, 0.65, -2.32);
+    carGroup.add(rearLightBar);
+
+    // Rear Aero Wing / Spoiler
+    const wingGeo = new THREE.BoxGeometry(1.8, 0.06, 0.4);
+    const wingMesh = new THREE.Mesh(wingGeo, trimMaterial);
+    wingMesh.position.set(0, 1.05, -2.2);
+    carGroup.add(wingMesh);
+
+    const wingPillarL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.35, 0.1), trimMaterial);
+    wingPillarL.position.set(-0.6, 0.88, -2.2);
+    const wingPillarR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.35, 0.1), trimMaterial);
+    wingPillarR.position.set(0.6, 0.88, -2.2);
+    carGroup.add(wingPillarL);
+    carGroup.add(wingPillarR);
+
+    // Diffuser Lower Aero Trim
+    const diffuserGeo = new THREE.BoxGeometry(2.0, 0.15, 4.4);
+    const diffuserMesh = new THREE.Mesh(diffuserGeo, trimMaterial);
+    diffuserMesh.position.set(0, 0.3, 0);
+    carGroup.add(diffuserMesh);
+
+    // 4 Wheels & Alloy Rims
+    const wheelPositions = [
+      { x: -1.08, y: 0.38, z: 1.45 },
+      { x: 1.08, y: 0.38, z: 1.45 },
+      { x: -1.08, y: 0.38, z: -1.45 },
+      { x: 1.08, y: 0.38, z: -1.45 }
+    ];
+
+    const tireGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.32, 24);
+    tireGeo.rotateZ(Math.PI / 2);
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x181B20, roughness: 0.8 });
+
+    const rimGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.34, 12);
+    rimGeo.rotateZ(Math.PI / 2);
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xCCCCCC, metalness: 0.9, roughness: 0.2 });
+
+    const caliperGeo = new THREE.BoxGeometry(0.12, 0.18, 0.12);
+    const caliperMat = new THREE.MeshBasicMaterial({ color: 0xE63312 });
+
+    wheelPositions.forEach(pos => {
+      const wGroup = new THREE.Group();
+      wGroup.position.set(pos.x, pos.y, pos.z);
+
+      const tire = new THREE.Mesh(tireGeo, tireMat);
+      const rim = new THREE.Mesh(rimGeo, rimMat);
+      const caliper = new THREE.Mesh(caliperGeo, caliperMat);
+      caliper.position.set(pos.x > 0 ? -0.05 : 0.05, 0.12, 0);
+
+      wGroup.add(tire);
+      wGroup.add(rim);
+      wGroup.add(caliper);
+      carGroup.add(wGroup);
+      wheels.push(wGroup);
+    });
+
+    // Neon Underglow Light
+    underglowLight = new THREE.PointLight(0x00D8F6, 4.0, 8);
+    underglowLight.position.set(0, 0.15, 0);
+    carGroup.add(underglowLight);
+
+    scene.add(carGroup);
+  }
+
+  function buildCyberEnvironment() {
+    // 1. Grid Floor
+    const gridHelper = new THREE.GridHelper(80, 50, 0x00D8F6, 0x002C5F);
+    gridHelper.position.y = 0;
+    scene.add(gridHelper);
+    groundGrid = gridHelper;
+
+    // 2. Glowing Reflective Ground Plane
+    const planeGeo = new THREE.PlaneGeometry(80, 80);
+    const planeMat = new THREE.MeshStandardMaterial({
+      color: 0x05070B,
+      metalness: 0.95,
+      roughness: 0.35
+    });
+    const floorMesh = new THREE.Mesh(planeGeo, planeMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.y = -0.01;
+    scene.add(floorMesh);
+
+    // 3. Floating 3D Parametric Pixel Particles
+    const particleCount = 750;
+    const particleGeo = new THREE.BufferGeometry();
+    const posArray = new Float32Array(particleCount * 3);
+
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      posArray[i] = (Math.random() - 0.5) * 35;
+      posArray[i + 1] = Math.random() * 12;
+      posArray[i + 2] = (Math.random() - 0.5) * 35;
+    }
+
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.08,
+      color: 0x00D8F6,
+      transparent: true,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending
+    });
+
+    particleSystem = new THREE.Points(particleGeo, particleMat);
+    scene.add(particleSystem);
+  }
+
+  function setup3DControls() {
+    const canvas = document.getElementById('bg-canvas-3d');
+    if (!canvas) return;
+
+    // Mouse Move Parallax
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    // Touch & Mouse Drag to Rotate Car
+    canvas.addEventListener('mousedown', (e) => {
+      isDragging3D = true;
+      prevMousePos = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging3D = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isDragging3D && carGroup) {
+        const deltaX = e.clientX - prevMousePos.x;
+        carGroup.rotation.y += deltaX * 0.008;
+        prevMousePos = { x: e.clientX, y: e.clientY };
+        is3dRotating = false;
+        const rBtn = document.getElementById('toggle3dRotateBtn');
+        if (rBtn) rBtn.classList.remove('active');
+      }
+    });
+
+    // Touch support for mobile
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        isDragging3D = true;
+        prevMousePos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging3D = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (isDragging3D && carGroup && e.touches && e.touches[0]) {
+        const deltaX = e.touches[0].clientX - prevMousePos.x;
+        carGroup.rotation.y += deltaX * 0.01;
+        prevMousePos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        is3dRotating = false;
+        const rBtn = document.getElementById('toggle3dRotateBtn');
+        if (rBtn) rBtn.classList.remove('active');
+      }
+    }, { passive: true });
+
+    // Toolbar Buttons
+    const rotateBtn = document.getElementById('toggle3dRotateBtn');
+    if (rotateBtn) {
+      rotateBtn.addEventListener('click', () => {
+        is3dRotating = !is3dRotating;
+        rotateBtn.classList.toggle('active', is3dRotating);
+        showToast(is3dRotating ? '360° Auto-Rotation Enabled' : 'Auto-Rotation Paused');
+      });
+    }
+
+    const driveBtn = document.getElementById('toggle3dDriveBtn');
+    if (driveBtn) {
+      driveBtn.addEventListener('click', () => {
+        is3dDriving = !is3dDriving;
+        driveBtn.classList.toggle('active', is3dDriving);
+        showToast(is3dDriving ? '⚡ 3D High-Speed Drive Mode Activated!' : 'Drive Mode Deactivated');
+      });
+    }
+
+    const lightsBtn = document.getElementById('toggle3dLightsBtn');
+    if (lightsBtn) {
+      lightsBtn.addEventListener('click', () => {
+        is3dLightsOn = !is3dLightsOn;
+        lightsBtn.classList.toggle('active', is3dLightsOn);
+        if (underglowLight) underglowLight.intensity = is3dLightsOn ? 4.0 : 0;
+        if (headlightL) headlightL.intensity = is3dLightsOn ? 1.8 : 0;
+        if (headlightR) headlightR.intensity = is3dLightsOn ? 1.8 : 0;
+        showToast(is3dLightsOn ? '💡 Neon Headlights & Underglow ON' : 'Lights OFF');
+      });
+    }
+
+    const resetBtn = document.getElementById('reset3dCamBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (carGroup) {
+          carGroup.rotation.set(0, -0.4, 0);
+          carGroup.position.set(0, 0, 0);
+        }
+        if (camera) camera.position.set(0, 2.5, 9.5);
+        showToast('🎯 3D Showroom View Reset');
+      });
+    }
+
+    window.addEventListener('resize', onWindowResize);
+  }
+
+  function onWindowResize() {
+    const canvas = document.getElementById('bg-canvas-3d');
+    if (!canvas || !renderer || !camera) return;
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  }
+
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+
+    const time = performance.now() * 0.001;
+
+    // Smooth Car Paint Color Transition
+    if (carPaintMaterial) {
+      carPaintMaterial.color.lerp(targetPaintColor, 0.05);
+    }
+    if (underglowLight) {
+      underglowLight.color.lerp(targetUnderglowColor, 0.08);
+    }
+
+    // Auto Rotate or Mouse Parallax
+    if (carGroup) {
+      if (is3dRotating && !isDragging3D) {
+        carGroup.rotation.y += 0.005;
+      }
+      
+      // Floating Idle Hover animation
+      const hoverY = Math.sin(time * 2) * 0.04;
+      carGroup.position.y = hoverY;
+
+      // Virtual Suspension Roll & Pitch from Mouse
+      carGroup.rotation.z = THREE.MathUtils.lerp(carGroup.rotation.z, mouseX * 0.05, 0.05);
+      carGroup.rotation.x = THREE.MathUtils.lerp(carGroup.rotation.x, -mouseY * 0.04, 0.05);
+    }
+
+    // Driving Mode Animation (Wheels spin & Ground Grid moves)
+    if (is3dDriving) {
+      wheels.forEach(w => {
+        w.rotation.x -= 0.25;
+      });
+      if (groundGrid) {
+        groundGrid.position.z = (groundGrid.position.z + 0.4) % 2;
+      }
+    } else {
+      wheels.forEach(w => {
+        w.rotation.x -= 0.02;
+      });
+    }
+
+    // Floating Particles Stream
+    if (particleSystem) {
+      particleSystem.rotation.y = time * 0.02;
+      const positions = particleSystem.geometry.attributes.position.array;
+      for (let i = 2; i < positions.length; i += 3) {
+        if (is3dDriving) {
+          positions[i] += 0.3;
+          if (positions[i] > 18) positions[i] = -18;
+        }
+      }
+      particleSystem.geometry.attributes.position.needsUpdate = true;
+    }
+
+    // Camera Gentle Parallax
+    targetCamX = mouseX * 1.5;
+    targetCamY = 2.5 + mouseY * 0.8;
+    camera.position.x += (targetCamX - camera.position.x) * 0.04;
+    camera.position.y += (targetCamY - camera.position.y) * 0.04;
+    camera.lookAt(0, 0.6, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  // State Management
+  const state = {
+    currentHeroIndex: 0,
+    currentHeroAngle: 'front',
+    currentHeroColorIndex: 0,
+    isAutoplayActive: true,
+    autoplayTimer: null,
+    autoplayIntervalMs: 6500,
+    activeCategory: 'all',
+    compareList: [], // max 3 car objects
+    explorerCarId: 'ioniq-5',
+    explorerAngle: 'front',
+    theme: 'dark'
+  };
+
+  // DOM Elements - Hero
+  const heroTitle = document.getElementById('heroTitle');
+  const heroBadge = document.getElementById('heroBadge');
+  const heroTagline = document.getElementById('heroTagline');
+  const heroPrice = document.getElementById('heroPrice');
+  const heroLease = document.getElementById('heroLease');
+  const heroCarImg = document.getElementById('heroCarImg');
+  const heroColorSwatches = document.getElementById('heroColorSwatches');
+  const heroAngleBtns = document.querySelectorAll('.angle-btn');
+  const heroPrevBtn = document.getElementById('heroPrevBtn');
+  const heroNextBtn = document.getElementById('heroNextBtn');
+  const heroCounterCurrent = document.getElementById('heroCounterCurrent');
+  const heroCounterTotal = document.getElementById('heroCounterTotal');
+  const heroSliderDots = document.getElementById('heroSliderDots');
+  const heroAutoplayBtn = document.getElementById('heroAutoplayBtn');
+  const heroExploreBtn = document.getElementById('heroExploreBtn');
+  const heroTestDriveBtn = document.getElementById('heroTestDriveBtn');
+
+  // DOM Elements - Specs HUD
+  const specPowerVal = document.getElementById('specPowerVal');
+  const specPowerSub = document.getElementById('specPowerSub');
+  const specAccelVal = document.getElementById('specAccelVal');
+  const specAccelSub = document.getElementById('specAccelSub');
+  const specRangeVal = document.getElementById('specRangeVal');
+  const specRangeSub = document.getElementById('specRangeSub');
+  const specChargeVal = document.getElementById('specChargeVal');
+  const specChargeSub = document.getElementById('specChargeSub');
+
+  // DOM Elements - Lineup Grid & Filters
+  const lineupGrid = document.getElementById('lineupGrid');
+  const filterTabs = document.querySelectorAll('.filter-tab');
+
+  // DOM Elements - Explorer
+  const explorerSelect = document.getElementById('explorerSelect');
+  const explorerImage = document.getElementById('explorerImage');
+  const explorerAngleBtns = document.querySelectorAll('.angle-switch-btn');
+
+  // DOM Elements - Compare Tray & Modals
+  const compareDrawer = document.getElementById('compareDrawer');
+  const compareTraySlots = document.getElementById('compareTraySlots');
+  const compareCountSpan = document.getElementById('compareCountSpan');
+  const openCompareModalBtn = document.getElementById('openCompareModalBtn');
+  const clearCompareBtn = document.getElementById('clearCompareBtn');
+  const compareModal = document.getElementById('compareModal');
+  const compareTableContainer = document.getElementById('compareTableContainer');
+
+  // DOM Elements - Quick Specs Modal
+  const specsModal = document.getElementById('specsModal');
+  const specsModalBody = document.getElementById('specsModalBody');
+  const specsModalTitle = document.getElementById('specsModalTitle');
+
+  // DOM Elements - Test Drive Modal
+  const testDriveModal = document.getElementById('testDriveModal');
+  const testDriveForm = document.getElementById('testDriveForm');
+  const testDriveModelSelect = document.getElementById('testDriveModelSelect');
+
+  // DOM Elements - Calculator
+  const calcPriceSlider = document.getElementById('calcPriceSlider');
+  const calcPriceVal = document.getElementById('calcPriceVal');
+  const calcDownSlider = document.getElementById('calcDownSlider');
+  const calcDownVal = document.getElementById('calcDownVal');
+  const calcAprSlider = document.getElementById('calcAprSlider');
+  const calcAprVal = document.getElementById('calcAprVal');
+  const termPills = document.querySelectorAll('.term-pill');
+  const calcMonthlyNumber = document.getElementById('calcMonthlyNumber');
+  const calcTotalLoanVal = document.getElementById('calcTotalLoanVal');
+  const calcTotalInterestVal = document.getElementById('calcTotalInterestVal');
+
+  // DOM Elements - Utilities
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+  const navLinks = document.getElementById('navLinks');
+  const siteHeader = document.querySelector('.site-header');
+  const toastMsg = document.getElementById('toastMsg');
+  const toastText = document.getElementById('toastText');
+
+  // Safe Image Helper with Fallback
+  function setSafeImage(imgElement, src) {
+    if (!imgElement) return;
+    imgElement.onerror = () => {
+      imgElement.src = 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80';
+      imgElement.onerror = null;
+    };
+    imgElement.src = src;
+  }
+
+  // =========================================================================
+  // 1. HERO SHOWCASE & SLIDER CONTROLLER
+  // =========================================================================
+  function initHeroSlider() {
+    if (typeof HYUNDAI_CARS === 'undefined' || !HYUNDAI_CARS.length) return;
+
+    heroCounterTotal.textContent = String(HYUNDAI_CARS.length).padStart(2, '0');
+
+    // Create dots
+    heroSliderDots.innerHTML = '';
+    HYUNDAI_CARS.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot ' + (idx === 0 ? 'active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+      dot.addEventListener('click', () => {
+        state.currentHeroIndex = idx;
+        state.currentHeroAngle = 'front';
+        state.currentHeroColorIndex = 0;
+        updateHeroSlide();
+        resetAutoplay();
+      });
+      heroSliderDots.appendChild(dot);
+    });
+
+    // Populate Explorer Dropdown & Test Drive Dropdown
+    explorerSelect.innerHTML = '';
+    testDriveModelSelect.innerHTML = '';
+    HYUNDAI_CARS.forEach(car => {
+      const opt1 = document.createElement('option');
+      opt1.value = car.id;
+      opt1.textContent = car.name;
+      explorerSelect.appendChild(opt1);
+
+      const opt2 = document.createElement('option');
+      opt2.value = car.id;
+      opt2.textContent = car.name + ' (' + car.priceFormatted + ')';
+      testDriveModelSelect.appendChild(opt2);
+    });
+
+    updateHeroSlide();
+    startAutoplay();
+  }
+
+  function updateHeroSlide() {
+    const car = HYUNDAI_CARS[state.currentHeroIndex];
+    if (!car) return;
+
+    // Update Counter & Dots
+    heroCounterCurrent.textContent = String(state.currentHeroIndex + 1).padStart(2, '0');
+    const dots = heroSliderDots.querySelectorAll('.slider-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === state.currentHeroIndex);
+    });
+
+    // Animate Image Transition
+    heroCarImg.classList.remove('fade-in');
+    heroCarImg.classList.add('fade-out');
+
+    setTimeout(() => {
+      // Pick active image based on angle or color
+      let displayImg = car.angles[state.currentHeroAngle] || car.heroImage;
+      if (state.currentHeroAngle === 'front' && car.colors[state.currentHeroColorIndex]) {
+        displayImg = car.colors[state.currentHeroColorIndex].image;
+      }
+      setSafeImage(heroCarImg, displayImg);
+      heroCarImg.alt = car.name + ' in ' + (car.colors[state.currentHeroColorIndex] ? car.colors[state.currentHeroColorIndex].name : 'Signature Trim');
+
+      heroCarImg.classList.remove('fade-out');
+      heroCarImg.classList.add('fade-in');
+    }, 200);
+
+    
+    // Sync 3D Car Paint Color & Underglow
+    if (typeof THREE !== 'undefined') {
+      const colorHex = car.colors[state.currentHeroColorIndex]?.hex || '#00D8F6';
+      targetPaintColor = new THREE.Color(colorHex);
+      if (car.category === 'n-performance') {
+        targetUnderglowColor = new THREE.Color(0xFF2200);
+      } else if (car.category === 'electric') {
+        targetUnderglowColor = new THREE.Color(0x00D8F6);
+      } else {
+        targetUnderglowColor = new THREE.Color(0x0072CE);
+      }
+    }
+
+    // Update Text info
+    heroBadge.textContent = car.badge;
+    heroBadge.className = 'badge-tag ' + (car.category === 'n-performance' ? 'n-badge' : car.category === 'electric' ? '' : 'hybrid-badge');
+    heroTitle.textContent = car.name;
+    heroTagline.textContent = car.tagline;
+    heroPrice.textContent = car.priceFormatted;
+    heroLease.textContent = 'Est. ' + car.estLease;
+
+    // Update Specs HUD
+    specPowerVal.textContent = car.specs.power;
+    specPowerSub.textContent = car.specs.powerLabel || 'Output';
+    specAccelVal.textContent = car.specs.acceleration;
+    specAccelSub.textContent = car.specs.accelerationLabel || '0-60 MPH';
+    specRangeVal.textContent = car.specs.range;
+    specRangeSub.textContent = car.specs.rangeLabel || 'Range / MPG';
+    specChargeVal.textContent = car.specs.charging;
+    specChargeSub.textContent = car.specs.chargingLabel || 'Technology';
+
+    // Render Color Swatches
+    heroColorSwatches.innerHTML = '';
+    car.colors.forEach((color, cIdx) => {
+      const swatch = document.createElement('button');
+      swatch.className = 'color-swatch ' + (cIdx === state.currentHeroColorIndex ? 'active' : '');
+      swatch.style.backgroundColor = color.hex;
+      swatch.title = color.name;
+      swatch.setAttribute('aria-label', color.name);
+      swatch.addEventListener('click', () => {
+        state.currentHeroColorIndex = cIdx;
+        state.currentHeroAngle = 'front';
+        updateHeroAngleBtns();
+        updateHeroSlide();
+        resetAutoplay();
+      });
+      heroColorSwatches.appendChild(swatch);
+    });
+
+    updateHeroAngleBtns();
+  }
+
+  function updateHeroAngleBtns() {
+    heroAngleBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.angle === state.currentHeroAngle);
+    });
+  }
+
+  // Next & Prev Buttons Handlers
+  function nextSlide() {
+    state.currentHeroIndex = (state.currentHeroIndex + 1) % HYUNDAI_CARS.length;
+    state.currentHeroAngle = 'front';
+    state.currentHeroColorIndex = 0;
+    updateHeroSlide();
+  }
+
+  function prevSlide() {
+    state.currentHeroIndex = (state.currentHeroIndex - 1 + HYUNDAI_CARS.length) % HYUNDAI_CARS.length;
+    state.currentHeroAngle = 'front';
+    state.currentHeroColorIndex = 0;
+    updateHeroSlide();
+  }
+
+  heroNextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetAutoplay();
+  });
+
+  heroPrevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetAutoplay();
+  });
+
+  // Hero Angles Click
+  heroAngleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.currentHeroAngle = btn.dataset.angle;
+      updateHeroAngleBtns();
+      updateHeroSlide();
+      resetAutoplay();
+    });
+  });
+
+  // Keyboard navigation for carousel
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight') {
+      nextSlide();
+      resetAutoplay();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+      resetAutoplay();
+    }
+  });
+
+  // Touch Swipe for Mobile on Hero
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const heroStage = document.getElementById('heroSliderStage');
+  if (heroStage) {
+    heroStage.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroStage.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        nextSlide();
+        resetAutoplay();
+      } else if (touchEndX - touchStartX > 50) {
+        prevSlide();
+        resetAutoplay();
+      }
+    }, { passive: true });
+  }
+
+  // Autoplay Logic
+  function startAutoplay() {
+    state.autoplayTimer = setInterval(() => {
+      if (state.isAutoplayActive) {
+        nextSlide();
+      }
+    }, state.autoplayIntervalMs);
+  }
+
+  function resetAutoplay() {
+    clearInterval(state.autoplayTimer);
+    startAutoplay();
+  }
+
+  heroAutoplayBtn.addEventListener('click', () => {
+    state.isAutoplayActive = !state.isAutoplayActive;
+    heroAutoplayBtn.innerHTML = state.isAutoplayActive ? '❚❚' : '▶';
+    heroAutoplayBtn.title = state.isAutoplayActive ? 'Pause Autoplay' : 'Resume Autoplay';
+    showToast(state.isAutoplayActive ? 'Showcase Autoplay Resumed' : 'Showcase Autoplay Paused');
+  });
+
+  heroExploreBtn.addEventListener('click', () => {
+    const car = HYUNDAI_CARS[state.currentHeroIndex];
+    openSpecsModal(car);
+  });
+
+  heroTestDriveBtn.addEventListener('click', () => {
+    const car = HYUNDAI_CARS[state.currentHeroIndex];
+    openTestDriveModal(car.id);
+  });
+
+  // =========================================================================
+  // 2. VEHICLE LINEUP GRID & FILTER SYSTEM
+  // =========================================================================
+  function renderLineupGrid() {
+    lineupGrid.innerHTML = '';
+    const filtered = HYUNDAI_CARS.filter(car => {
+      if (state.activeCategory === 'all') return true;
+      if (state.activeCategory === 'electric') return car.category === 'electric';
+      if (state.activeCategory === 'suvs') return car.category === 'suvs';
+      if (state.activeCategory === 'n-performance') return car.category === 'n-performance';
+      if (state.activeCategory === 'sedans') return car.type.toLowerCase().includes('sedan') || car.id === 'ioniq-6' || car.id === 'elantra-n';
+      return true;
+    });
+
+    filtered.forEach(car => {
+      const isCompared = state.compareList.some(c => c.id === car.id);
+      const card = document.createElement('div');
+      card.className = 'car-card';
+      
+      const badgeClass = car.category === 'n-performance' ? 'n-badge' : (car.category === 'electric' ? '' : 'hybrid-badge');
+      const powerMain = car.specs.power.split(' ')[0];
+      const rangeMain = car.specs.range.split(' ')[0] + ' ' + (car.specs.range.includes('MPG') ? 'MPG' : 'mi');
+
+      card.innerHTML = 
+        '<div class="car-card-media">' +
+          '<img class="car-card-img" src="' + car.heroImage + '" alt="' + car.name + '" loading="lazy" />' +
+          '<div class="car-card-badges">' +
+            '<span class="badge-tag ' + badgeClass + '">' + car.badge + '</span>' +
+          '</div>' +
+          '<label class="compare-checkbox-label" title="Add to side-by-side comparison">' +
+            '<input type="checkbox" class="compare-chk" data-id="' + car.id + '" ' + (isCompared ? 'checked' : '') + '>' +
+            '<span>Compare</span>' +
+          '</label>' +
+        '</div>' +
+        '<div class="car-card-body">' +
+          '<div class="car-card-title-row">' +
+            '<div>' +
+              '<h3 class="car-card-name">' + car.name + '</h3>' +
+              '<p class="car-card-type">' + car.type + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<div class="car-card-price">' + car.priceFormatted + '</div>' +
+              '<div class="car-card-lease">Est. ' + car.estLease + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="car-specs-pill-grid">' +
+            '<div class="spec-pill">' +
+              '<span class="spec-pill-title">Power</span>' +
+              '<span class="spec-pill-val">' + powerMain + ' hp</span>' +
+            '</div>' +
+            '<div class="spec-pill">' +
+              '<span class="spec-pill-title">0-60 MPH</span>' +
+              '<span class="spec-pill-val">' + car.specs.acceleration + '</span>' +
+            '</div>' +
+            '<div class="spec-pill">' +
+              '<span class="spec-pill-title">Range/MPG</span>' +
+              '<span class="spec-pill-val">' + rangeMain + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="car-card-actions">' +
+            '<button class="btn-primary card-quick-view-btn" data-id="' + car.id + '">Quick Specs</button>' +
+            '<button class="btn-secondary card-drive-btn" data-id="' + car.id + '">Test Drive</button>' +
+          '</div>' +
+        '</div>';
+
+      // Safe image attach
+      const imgEl = card.querySelector('.car-card-img');
+      setSafeImage(imgEl, car.heroImage);
+
+      // Event listeners
+      card.querySelector('.compare-chk').addEventListener('change', (e) => {
+        toggleCompareCar(car, e.target.checked);
+      });
+
+      card.querySelector('.card-quick-view-btn').addEventListener('click', () => {
+        openSpecsModal(car);
+      });
+
+      card.querySelector('.card-drive-btn').addEventListener('click', () => {
+        openTestDriveModal(car.id);
+      });
+
+      lineupGrid.appendChild(card);
+    });
+  }
+
+  // Filter Tabs Event
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.activeCategory = tab.dataset.category;
+      renderLineupGrid();
+    });
+  });
+
+  // =========================================================================
+  // 3. SIDE-BY-SIDE CAR COMPARISON SYSTEM
+  // =========================================================================
+  function toggleCompareCar(car, isChecked) {
+    if (isChecked) {
+      if (state.compareList.length >= 3) {
+        showToast('You can compare up to 3 Hyundai vehicles simultaneously.');
+        renderLineupGrid();
+        return;
+      }
+      if (!state.compareList.some(c => c.id === car.id)) {
+        state.compareList.push(car);
+        showToast('Added ' + car.name + ' to comparison tray');
+      }
+    } else {
+      state.compareList = state.compareList.filter(c => c.id !== car.id);
+    }
+    updateCompareDrawer();
+  }
+
+  function updateCompareDrawer() {
+    if (state.compareList.length > 0) {
+      compareDrawer.classList.add('show');
+    } else {
+      compareDrawer.classList.remove('show');
+    }
+
+    compareCountSpan.textContent = state.compareList.length;
+    compareTraySlots.innerHTML = '';
+
+    state.compareList.forEach(car => {
+      const slot = document.createElement('div');
+      slot.className = 'compare-slot';
+      slot.innerHTML = 
+        '<img src="' + car.heroImage + '" alt="' + car.name + '" />' +
+        '<span class="compare-slot-name">' + car.name + '</span>' +
+        '<button class="compare-remove-btn" title="Remove" data-id="' + car.id + '">&times;</button>';
+      slot.querySelector('.compare-remove-btn').addEventListener('click', () => {
+        toggleCompareCar(car, false);
+        renderLineupGrid();
+      });
+      compareTraySlots.appendChild(slot);
+    });
+  }
+
+  clearCompareBtn.addEventListener('click', () => {
+    state.compareList = [];
+    updateCompareDrawer();
+    renderLineupGrid();
+    showToast('Comparison tray cleared');
+  });
+
+  openCompareModalBtn.addEventListener('click', () => {
+    if (state.compareList.length === 0) return;
+    renderCompareTable();
+    openModal(compareModal);
+  });
+
+  function renderCompareTable() {
+    const list = state.compareList;
+    let html = 
+      '<table class="compare-table">' +
+        '<thead>' +
+          '<tr>' +
+            '<th>Feature / Specification</th>' +
+            list.map(c => '<th><div style="font-size:1.1rem; font-weight:800; color:var(--text-main);">' + c.name + '</div><img src="' + c.heroImage + '" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin-top:8px;"></th>').join('') +
+          '</tr>' +
+        '</thead>' +
+        '<tbody>' +
+          '<tr>' +
+            '<th>Starting MSRP</th>' +
+            list.map(c => '<td style="color:var(--hyundai-cyan); font-weight:800; font-size:1.1rem;">' + c.priceFormatted + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Category / Type</th>' +
+            list.map(c => '<td>' + c.type + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Horsepower / Powertrain</th>' +
+            list.map(c => '<td>' + c.specs.power + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>0-60 MPH Acceleration</th>' +
+            list.map(c => '<td>' + c.specs.acceleration + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Efficiency / Max Range</th>' +
+            list.map(c => '<td>' + c.specs.range + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Drivetrain</th>' +
+            list.map(c => '<td>' + c.specs.drivetrain + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Seating Capacity</th>' +
+            list.map(c => '<td>' + c.specs.seating + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Max Cargo Volume</th>' +
+            list.map(c => '<td>' + c.specs.cargo + '</td>').join('') +
+          '</tr>' +
+          '<tr>' +
+            '<th>Charging / Fuel Tech</th>' +
+            list.map(c => '<td>' + c.specs.charging + '</td>').join('') +
+          '</tr>' +
+        '</tbody>' +
+      '</table>';
+    compareTableContainer.innerHTML = html;
+  }
+
+  // =========================================================================
+  // 4. 360° MULTI-ANGLE & COCKPIT EXPLORER
+  // =========================================================================
+  function initExplorer() {
+    explorerSelect.addEventListener('change', (e) => {
+      state.explorerCarId = e.target.value;
+      updateExplorerView();
+    });
+
+    explorerAngleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        explorerAngleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.explorerAngle = btn.dataset.angle;
+        updateExplorerView();
+      });
+    });
+
+    updateExplorerView();
+  }
+
+  function updateExplorerView() {
+    const car = HYUNDAI_CARS.find(c => c.id === state.explorerCarId) || HYUNDAI_CARS[0];
+    const imgSrc = car.angles[state.explorerAngle] || car.heroImage;
+    setSafeImage(explorerImage, imgSrc);
+    explorerImage.alt = car.name + ' ' + state.explorerAngle + ' view';
+  }
+
+  // =========================================================================
+  // 5. FINANCING & MONTHLY PAYMENT CALCULATOR
+  // =========================================================================
+  let selectedTermMonths = 60;
+
+  function initCalculator() {
+    calcPriceSlider.addEventListener('input', () => {
+      calcPriceVal.textContent = '$' + parseInt(calcPriceSlider.value).toLocaleString();
+      calculatePayment();
+    });
+
+    calcDownSlider.addEventListener('input', () => {
+      calcDownVal.textContent = '$' + parseInt(calcDownSlider.value).toLocaleString();
+      calculatePayment();
+    });
+
+    calcAprSlider.addEventListener('input', () => {
+      calcAprVal.textContent = parseFloat(calcAprSlider.value).toFixed(1) + '%';
+      calculatePayment();
+    });
+
+    termPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        termPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        selectedTermMonths = parseInt(pill.dataset.term);
+        calculatePayment();
+      });
+    });
+
+    calculatePayment();
+  }
+
+  function calculatePayment() {
+    const price = parseFloat(calcPriceSlider.value) || 42000;
+    const down = parseFloat(calcDownSlider.value) || 5000;
+    const apr = parseFloat(calcAprSlider.value) || 4.9;
+    const n = selectedTermMonths || 60;
+
+    const principal = Math.max(0, price - down);
+    const r = (apr / 100) / 12;
+
+    let monthly = 0;
+    if (r > 0 && principal > 0) {
+      monthly = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    } else {
+      monthly = principal / n;
+    }
+
+    const totalPaid = (monthly * n) + down;
+    const totalInterest = Math.max(0, (monthly * n) - principal);
+
+    calcMonthlyNumber.textContent = '$' + Math.round(monthly);
+    calcTotalLoanVal.textContent = '$' + Math.round(principal).toLocaleString();
+    calcTotalInterestVal.textContent = '$' + Math.round(totalInterest).toLocaleString();
+  }
+
+  // =========================================================================
+  // 6. QUICK SPECS MODAL & TEST DRIVE MODAL
+  // =========================================================================
+  function openSpecsModal(car) {
+    specsModalTitle.textContent = car.year + ' ' + car.name + ' - Complete Specifications';
+    
+    const featuresHtml = car.features.map(f => '<li style="display:flex; align-items:flex-start; gap:8px; font-size:0.88rem; color:var(--text-main);"><span style="color:var(--hyundai-cyan);">✔</span> ' + f + '</li>').join('');
+
+    specsModalBody.innerHTML = 
+      '<div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:start;">' +
+        '<div>' +
+          '<img src="' + car.heroImage + '" style="width:100%; border-radius:var(--radius-md); box-shadow:var(--shadow-sm); margin-bottom:16px;" />' +
+          '<p style="color:var(--text-muted); font-size:0.92rem; line-height:1.6;">' + car.overview + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<h4 style="font-size:1.1rem; color:var(--hyundai-cyan); margin-bottom:12px;">Standard Key Features</h4>' +
+          '<ul style="list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">' +
+            featuresHtml +
+          '</ul>' +
+          '<h4 style="font-size:1.1rem; color:var(--hyundai-cyan); margin-bottom:12px;">Technical Metrics</h4>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">' +
+            '<div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px;">' +
+              '<div style="font-size:0.75rem; color:var(--text-dim);">DRIVETRAIN</div>' +
+              '<div style="font-weight:700; font-size:0.9rem;">' + car.specs.drivetrain + '</div>' +
+            '</div>' +
+            '<div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px;">' +
+              '<div style="font-size:0.75rem; color:var(--text-dim);">SEATING CAPACITY</div>' +
+              '<div style="font-weight:700; font-size:0.9rem;">' + car.specs.seating + '</div>' +
+            '</div>' +
+            '<div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px;">' +
+              '<div style="font-size:0.75rem; color:var(--text-dim);">TOP SPEED</div>' +
+              '<div style="font-weight:700; font-size:0.9rem;">' + car.specs.topSpeed + '</div>' +
+            '</div>' +
+            '<div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px;">' +
+              '<div style="font-size:0.75rem; color:var(--text-dim);">MAX CARGO</div>' +
+              '<div style="font-weight:700; font-size:0.9rem;">' + car.specs.cargo + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:24px;">' +
+            '<button class="btn-primary modal-book-btn" style="width:100%;">Schedule VIP Test Drive</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    specsModalBody.querySelector('.modal-book-btn').addEventListener('click', () => {
+      closeModal(specsModal);
+      openTestDriveModal(car.id);
+    });
+
+    openModal(specsModal);
+  }
+
+  function openTestDriveModal(preselectedCarId) {
+    if (preselectedCarId) {
+      testDriveModelSelect.value = preselectedCarId;
+    }
+    openModal(testDriveModal);
+  }
+
+  testDriveForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const carName = testDriveModelSelect.options[testDriveModelSelect.selectedIndex].text;
+    closeModal(testDriveModal);
+    showToast('🎉 Test Drive Booked for ' + carName + '! A Hyundai Concierge will contact you shortly.');
+    testDriveForm.reset();
+  });
+
+  // Modal Helpers
+  function openModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.modal-close-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modal = btn.closest('.modal-overlay');
+      closeModal(modal);
+    });
+  });
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        closeModal(overlay);
+      }
+    });
+  });
+
+  // =========================================================================
+  // 7. TOAST NOTIFICATIONS & THEME ENGINE
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(message) {
+    toastText.textContent = message;
+    toastMsg.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastMsg.classList.remove('show');
+    }, 4000);
+  }
+
+  // Theme Switcher
+  themeToggleBtn.addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    themeToggleBtn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    showToast('Switched to ' + state.theme.toUpperCase() + ' Mode');
+  });
+
+  // Mobile Menu Toggle
+  mobileToggleBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('mobile-open');
+  });
+
+  // Navbar Scroll effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      siteHeader.classList.add('scrolled');
+    } else {
+      siteHeader.classList.remove('scrolled');
+    }
+  });
+
+  // Initialize Everything
+  init3DBackground();
+  initHeroSlider();
+  renderLineupGrid();
+  initExplorer();
+  initCalculator();
+});
+
+</script>
+</body>
+</html>
